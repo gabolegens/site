@@ -1,0 +1,266 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-dark: #0f0f11;
+    --bg-card: #151518;
+    --text-light: #e5e0d8;
+    --text-muted: #9a958f;
+    --border-color: #3a3a3a;
+    --accent: #ffffff;
+    
+    --font-heading: 'UnifrakturMaguntia', cursive;
+    --font-body: 'Cormorant Garamond', serif;
+    --font-ui: 'Inter', sans-serif;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    font-family: var(--font-body);
+    font-size: 1.2rem;
+    line-height: 1.6;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+    background-image: radial-gradient(circle at center, #17171a 1px, transparent 1px);
+    background-size: 24px 24px;
+}
+
+/* Divisórias Decorativas */
+.divider {
+    width: 60px;
+    height: 1px;
+    background-color: var(--border-color);
+    margin: 0 auto 2rem auto;
+    position: relative;
+}
+.divider::before {
+    content: '✦';
+    position: absolute;
+    top: -12px;
+    left: calc(50% - 6px);
+    color: var(--border-color);
+    font-size: 1rem;
+}
+
+/* Botão Flutuante */
+.floating-btn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background-color: rgba(15, 15, 17, 0.9);
+    border: 1px solid var(--border-color);
+    color: var(--text-light);
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    z-index: 1000;
+    transition: all 0.4s ease;
+    backdrop-filter: blur(5px);
+}
+.floating-btn:hover {
+    background-color: var(--text-light);
+    color: var(--bg-dark);
+    transform: rotate(360deg);
+}
+
+/* Navegação */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 5%;
+    background-color: rgba(15, 15, 17, 0.95);
+    border-bottom: 1px solid var(--border-color);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+}
+.logo-container { display: flex; align-items: center; text-decoration: none; gap: 12px; }
+.logo-img { width: 45px; height: 45px; border-radius: 50%; object-fit: cover; border: 1px solid var(--border-color); filter: grayscale(100%) contrast(1.2); }
+.logo-text { font-family: var(--font-heading); font-size: 1.8rem; color: var(--text-light); letter-spacing: 1px; }
+
+.nav-links { display: flex; align-items: center; }
+.nav-links a { font-family: var(--font-ui); color: var(--text-light); text-decoration: none; margin-left: 2rem; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 2px; transition: color 0.3s; }
+.nav-links a:hover { color: var(--text-muted); }
+
+.hamburger { display: none; cursor: pointer; }
+.bar { display: block; width: 25px; height: 1px; margin: 6px auto; background-color: var(--text-light); transition: all 0.3s; }
+
+/* Hero */
+.hero { height: 100vh; padding: 90px 20px 20px 20px; position: relative; }
+.hero-inner-border { width: 100%; height: 100%; border: 1px solid var(--border-color); display: flex; align-items: center; justify-content: center; text-align: center; background: radial-gradient(circle at center, rgba(30,30,35,0.4) 0%, transparent 70%); }
+.hero-symbols { font-size: 1.5rem; letter-spacing: 10px; color: var(--text-muted); margin-bottom: 1rem; position: relative; z-index: 10; }
+.hero-content { position: relative; z-index: 10; }
+.hero-content h1 { font-family: var(--font-heading); font-size: 4.5rem; margin-bottom: 1rem; color: var(--text-light); font-weight: normal; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+.hero-content p { font-size: 1.3rem; color: var(--text-muted); margin-bottom: 3rem; font-style: italic; }
+
+.btn { display: inline-block; padding: 12px 35px; background-color: transparent; color: var(--text-light); border: 1px solid var(--border-color); font-family: var(--font-ui); text-decoration: none; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 3px; transition: all 0.4s ease; }
+.btn:hover { background-color: var(--text-light); color: var(--bg-dark); }
+
+/* Catálogo */
+.catalog-section { padding: 6rem 5%; }
+h2 { font-family: var(--font-heading); font-size: 3rem; text-align: center; font-weight: normal; margin-bottom: 1rem; color: var(--text-light); }
+.catalog-instructions { text-align: center; color: var(--text-muted); margin-bottom: 3rem; font-size: 1.1rem; font-style: italic; max-width: 600px; margin-left: auto; margin-right: auto; }
+.catalog-subtitle { font-family: var(--font-heading); font-size: 2rem; font-weight: normal; margin-bottom: 2rem; text-align: center; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; }
+.card { background-color: var(--bg-card); border: 1px solid var(--border-color); transition: transform 0.4s ease, border-color 0.4s ease; }
+.card-img-wrapper { padding: 10px; border-bottom: 1px solid var(--border-color); }
+.card img { width: 100%; height: 350px; object-fit: cover; filter: grayscale(100%) contrast(1.1); transition: filter 0.5s ease; }
+.card:hover { transform: translateY(-5px); border-color: #555; }
+.card:hover img { filter: grayscale(20%) contrast(1.1); }
+.card-info { padding: 1.5rem; text-align: center; }
+.card-info h4 { font-family: var(--font-heading); font-size: 1.6rem; font-weight: normal; margin-bottom: 0.5rem; }
+.card-info p { font-family: var(--font-ui); color: var(--text-light); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.5rem; }
+.card-info .details { color: var(--text-muted); font-size: 1rem; font-style: italic; margin-bottom: 1.5rem; }
+
+.btn-buy { display: block; width: 100%; padding: 10px; background-color: transparent; color: var(--text-light); border: 1px solid var(--border-color); font-family: var(--font-ui); text-transform: uppercase; font-size: 0.8rem; letter-spacing: 2px; text-align: center; text-decoration: none; transition: all 0.3s; }
+.btn-buy:hover { background-color: var(--text-light); color: var(--bg-dark); }
+
+/* Seções de Texto (Sobre / Políticas) */
+.info-section { padding: 6rem 5%; border-top: 1px solid var(--border-color); }
+.info-section > p { text-align: center; max-width: 800px; margin: 0 auto; color: var(--text-light); font-size: 1.3rem; }
+.info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 3rem; max-width: 1000px; margin: 0 auto; }
+.info-card { text-align: center; }
+.info-card h4 { font-family: var(--font-heading); color: var(--text-light); margin-bottom: 1rem; font-size: 1.8rem; font-weight: normal; }
+.info-card p { color: var(--text-muted); }
+
+/* NOVO: O Grande Grimório Gótico */
+.grimoire-section {
+    padding: 6rem 5%;
+    border-top: 1px solid var(--border-color);
+    background-color: #0b0b0d; /* Fundo levemente mais escuro para contrastar */
+}
+.trivia-intro { text-align: center; color: var(--text-muted); font-style: italic; margin-bottom: 2rem; }
+.grimoire-subtitle {
+    font-family: var(--font-heading);
+    font-size: 2.2rem;
+    font-weight: normal;
+    margin-bottom: 2rem;
+    text-align: center;
+    color: var(--text-light);
+}
+
+/* Tomo I: História com layout lateral */
+.grimoire-history {
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+    max-width: 1000px;
+    margin: 0 auto 5rem auto;
+}
+.history-text {
+    flex: 1;
+}
+.history-text h3 {
+    font-family: var(--font-heading);
+    font-size: 2.2rem;
+    font-weight: normal;
+    margin-bottom: 1rem;
+}
+.history-text p {
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+    text-align: justify;
+}
+.history-img-wrapper {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-card);
+}
+.history-img-wrapper img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    filter: sepia(30%) grayscale(80%) contrast(1.2);
+}
+
+/* Tomo II e III: Cards de Pessoas e Bandas */
+.grimoire-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+.grimoire-card {
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-card);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: transform 0.4s ease;
+}
+.grimoire-card:hover {
+    transform: translateY(-5px);
+    border-color: #555;
+}
+.grimoire-card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    object-position: top;
+    filter: grayscale(100%) contrast(1.1);
+    border-bottom: 1px solid var(--border-color);
+    transition: filter 0.4s ease;
+}
+.grimoire-card:hover img {
+    filter: grayscale(40%) contrast(1.1);
+}
+.grimoire-card-text {
+    padding: 1.5rem;
+    text-align: center;
+}
+.grimoire-card-text h4 {
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    font-weight: normal;
+    margin-bottom: 0.5rem;
+    color: var(--accent);
+}
+.grimoire-card-text p {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+}
+
+/* Footer */
+footer { padding: 20px; }
+.footer-inner-border { border: 1px solid var(--border-color); padding: 4rem 2rem; text-align: center; }
+.social-links { margin: 1.5rem 0; }
+.grimoire-card img {
+    width: 100%;
+    height: 250px;
+    object-fit: contain; /* A mágica acontece aqui: impede a imagem de ser cortada */
+    object-position: center; /* Mantém a imagem bem no meio */
+    background-color: #050505; /* Fundo bem escuro para preencher os cantinhos que sobrarem */
+    filter: grayscale(100%) contrast(1.1);
+    border-bottom: 1px solid var(--border-color);
+    transition: filter 0.4s ease;
+}
+.social-links a { font-family: var(--font-ui); color: var(--text-light); text-decoration: none; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 2px; border-bottom: 1px solid transparent; transition: border-color 0.3s; }
+.social-links a:hover { border-color: var(--text-light); }
+
+/* Animações e Responsividade */
+.fade-in { opacity: 0; transform: translateY(20px); transition: opacity 1s ease-out, transform 1s ease-out; }
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+
+@media (max-width: 768px) {
+    .hamburger { display: block; }
+    .nav-links { position: fixed; left: -100%; top: 70px; flex-direction: column; background-color: var(--bg-dark); width: 100%; text-align: center; transition: 0.4s ease; border-bottom: 1px solid var(--border-color); }
+    .nav-links.active { left: 0; }
+    .nav-links a { margin: 1.5rem 0; display: block; }
+    .hero-content h1 { font-size: 3rem; }
+    h2 { font-size: 2.2rem; }
+    
+    
+}
